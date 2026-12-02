@@ -1,7 +1,7 @@
 import { rule, withModifier } from 'karabiner.ts'
 
 import { apps, clipboard, deletion, edit, mouse, navigation, proxy, selection, terminal, text, windows } from '#src/actions'
-import { none } from '#src/engine/keys'
+import { holdThen, none } from '#src/engine/keys'
 import { hyper } from '#src/keymap/layers'
 
 export const navigationRule = rule('Navigation').manipulators([
@@ -26,6 +26,7 @@ export const deletionRule = rule('Deletion').manipulators([
 export const clipboardRule = rule('Clipboard').manipulators([
   hyper()(                  { q: clipboard.cut,     w: clipboard.copy, e: clipboard.paste, r: clipboard.quick, '`': clipboard.pasteCodeBlock }),
   hyper()(withModifier('⌘')({ e: clipboard.manager })),
+  hyper()(holdThen('v', mouse.leftClick, clipboard.quoteToInput)),
 ])
 
 export const pasteHistoryRule = rule('Paste History').manipulators([

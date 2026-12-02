@@ -40,6 +40,7 @@ export const proxy = {
   textPolish: toKey('u' as ToKeyParam, '⌘⌥⌃⇧' as ModifierParam),
   textTranslate: toKey('t' as ToKeyParam, '⌘⌥⌃⇧' as ModifierParam),
   textSearch: toKey('g' as ToKeyParam, '⌘⌥⌃⇧' as ModifierParam),
+  quoteToInput: toKey('i' as ToKeyParam, '⌘⌥⌃⇧' as ModifierParam),
 } as const
 
 export type ProxyBindingId = keyof typeof proxy

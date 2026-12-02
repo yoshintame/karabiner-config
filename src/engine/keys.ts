@@ -25,3 +25,6 @@ export const tapAlone = (
   }
   return manipulator
 }
+
+export const holdThen = (key: FromKeyParam, held: ToEvent, released: ToEvent) =>
+  map(key).to(held).toAfterKeyUp(released)
