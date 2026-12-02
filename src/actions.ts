@@ -22,6 +22,7 @@ export const clipboard = {
   manager: toKey('v', '⌘⇧'),
   quick: proxy.clipboardQuick,
   pasteCodeBlock: proxy.pasteCodeBlock,
+  quoteToInput: proxy.quoteToInput,
 } as const
 
 export const navigation = {
