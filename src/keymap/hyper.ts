@@ -27,6 +27,7 @@ export const clipboardRule = rule('Clipboard').manipulators([
   hyper()(                  { q: clipboard.cut,     w: clipboard.copy, e: clipboard.paste, r: clipboard.quick, '`': clipboard.pasteCodeBlock }),
   hyper()(withModifier('⌘')({ e: clipboard.manager })),
   hyper()(holdThen('v', mouse.leftClick, clipboard.quoteToInput)),
+  hyper('s')({ v: clipboard.quoteToInput }),
 ])
 
 export const pasteHistoryRule = rule('Paste History').manipulators([
@@ -41,7 +42,7 @@ export const systemRule = rule('System').manipulators([
   hyper()(                  { ';': edit.return,        ',': edit.tab,      h: edit.escape,     m: edit.undo, '.': edit.redo }),
   hyper()(withModifier('⌘')({ ';': edit.returnCmd })),
   hyper()(                  { b: terminal.tmuxPrefix,  x: mouse.leftClick, f: proxy.spotlight, '␣': none }),
-  hyper('s')(               { ';': edit.returnShifted, ',': edit.shiftTab }),
+  hyper('s')(               { ';': edit.returnShifted, ',': edit.shiftTab, x: mouse.middleClick }),
 ])
 
 export const textActionsRule = rule('Text Actions').manipulators([

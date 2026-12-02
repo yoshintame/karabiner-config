@@ -152,6 +152,7 @@ export const leaders = {
 export const mouse = {
   leftClick: toPointingButton('button1'),
   rightClick: toPointingButton('button2'),
+  middleClick: toPointingButton('button3'),
 } as const
 
 export const terminal = {
