@@ -14,7 +14,7 @@ Karabiner-Elements config authored in TypeScript via [karabiner.ts](https://gith
 
 Only the main clone (`~/Development/yoshintame/karabiner-config`) is live. In a worktree, `bun run build` writes only that worktree's `build/karabiner.json`. To try a worktree live, run `dot dev kar <branch|path>`: it rebuilds the worktree and points `~/.config/karabiner/karabiner.json` at its build. When done, `dot dev kar off` restores the home-manager link; `dot dev kar` shows which build is live. `dot link` and `dot rebuild` also reset it. Never copy a worktree build over the clone's `build/karabiner.json`.
 
-Write the live file only with a working state. For intermediate refactoring steps compare `--dry-run` output with the committed `build/karabiner.json` instead. If a change does not apply, kickstart the console user server: `launchctl kickstart -k gui/$(id -u)/org.pqrs.service.agent.karabiner_console_user_server`.
+Write the live file only with a working state. For intermediate refactoring steps compare `--dry-run` output with the committed `build/karabiner.json` instead. If a change does not apply, kickstart the console user server: `launchctl kickstart -k gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-User-Server-v3`.
 
 ## Layout of `src/`
 
