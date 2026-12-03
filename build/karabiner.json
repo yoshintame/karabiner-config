@@ -2836,7 +2836,7 @@
                 "from": {
                   "key_code": "v"
                 },
-                "to": [
+                "to_after_key_up": [
                   {
                     "key_code": "i",
                     "modifiers": [
