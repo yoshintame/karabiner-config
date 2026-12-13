@@ -11,7 +11,7 @@ hk install --mise
 bun run build
 ```
 
-`bun run build` writes `build/karabiner.json`. In dotfiles `~/.config/karabiner/karabiner.json` is a symlink to it, so the build applies the config right away; `bun run dev` does the same on every save. `bun src/index.ts --dry-run` prints the profile without writing.
+`bun run build` writes `build/karabiner.json`. In dotfiles `~/.config/karabiner/karabiner.json` is a symlink to it, but Karabiner-Elements 17 misses writes through a file symlink: apply with `dot link` or `launchctl kickstart -k gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-User-Server-v3`. `bun run dev` rebuilds on every save. `bun src/index.ts --dry-run` prints the profile without writing.
 
 ## Scripts
 

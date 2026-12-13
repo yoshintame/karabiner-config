@@ -4,17 +4,17 @@ Karabiner-Elements config authored in TypeScript via [karabiner.ts](https://gith
 
 ## How a change reaches Karabiner
 
-`build/karabiner.json` is the live config. The dotfiles module `modules/home/karabiner/default.nix` links `~/.config/karabiner/karabiner.json` to it (through the nix store; `readlink -f` resolves to this file). Karabiner-Elements watches the file and reloads.
+`build/karabiner.json` is the live config. The dotfiles module `modules/home/karabiner/default.nix` links `~/.config/karabiner/karabiner.json` to it (through the nix store; `readlink -f` resolves to this file). Karabiner-Elements 17 watches only the directory `~/.config/karabiner`, so it misses writes through the file symlink: a build in the main clone rewrites the live file without a reload. To apply it, replace the link (`dot dev kar off` or `dot link`) or kickstart the console user server: `launchctl kickstart -k gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-User-Server-v3`.
 
-| Command                      | Effect                                                          |
-| ---------------------------- | --------------------------------------------------------------- |
-| `bun run build`              | Writes `build/karabiner.json` — **applies the config live**     |
-| `bun run dev`                | Same in watch mode: every save under `src/` is applied live     |
-| `bun src/index.ts --dry-run` | Prints the generated profile to stdout without writing anything |
+| Command                      | Effect                                                           |
+| ---------------------------- | ---------------------------------------------------------------- |
+| `bun run build`              | Writes `build/karabiner.json` — the live file, applied on reload |
+| `bun run dev`                | Same in watch mode: rewrites it on every save under `src/`       |
+| `bun src/index.ts --dry-run` | Prints the generated profile to stdout without writing anything  |
 
 Only the main clone (`~/Development/yoshintame/karabiner-config`) is live. In a worktree, `bun run build` writes only that worktree's `build/karabiner.json`. To try a worktree live, run `dot dev kar <branch|path>`: it rebuilds the worktree and points `~/.config/karabiner/karabiner.json` at its build. When done, `dot dev kar off` restores the home-manager link; `dot dev kar` shows which build is live. `dot link` and `dot rebuild` also reset it. Never copy a worktree build over the clone's `build/karabiner.json`.
 
-Write the live file only with a working state. For intermediate refactoring steps compare `--dry-run` output with the committed `build/karabiner.json` instead. If a change does not apply, kickstart the console user server: `launchctl kickstart -k gui/$(id -u)/org.pqrs.service.agent.Karabiner-Console-User-Server-v3`.
+Write the live file only with a working state. For intermediate refactoring steps compare `--dry-run` output with the committed `build/karabiner.json` instead.
 
 ## Layout of `src/`
 
@@ -34,13 +34,13 @@ Dependencies point down only: `keymap` → `actions` → `engine`; `config` is r
 
 ## After editing `src/**`
 
-1. `bun run build` — regenerate (and apply, in the main clone; in a worktree use `dot dev kar <branch>`).
+1. `bun run build` — regenerate; to apply, reload as above in the main clone, or `dot dev kar <branch>` in a worktree.
 2. `bun test` — checks that `build/karabiner.json` matches the sources, that the layer fallbacks come before `layoutsRule` with no layer bind after them, use no optional modifiers and send no ⌘⌥⌃⇧ chord, and that every rule but `Guest Mode` is guarded.
 3. `bun run typecheck`, `bunx oxlint`, `bunx oxfmt --check` (or `hk check --all --slow` for everything CI runs).
 4. Commit `src/**` together with the regenerated `build/karabiner.json`.
 
 ## Gotchas
 
-- **Flake input.** `~/.dotfiles` reads this repo as the flake input `karabiner-config`. On the Mac `~/.config/karabiner/karabiner.json` links this clone's `build/karabiner.json`, so `bun run build` applies at once; without the clone it links the locked revision in `/nix/store`. The parent needs no manual bump: Renovate moves the input rev, `flake.lock` and the submodule pointer `modules/home/karabiner/config` (`update = none`) in one PR once a commit is pushed.
+- **Flake input.** `~/.dotfiles` reads this repo as the flake input `karabiner-config`. On the Mac `~/.config/karabiner/karabiner.json` links this clone's `build/karabiner.json`, so `bun run build` rewrites the live file (applied on reload, see above); without the clone it links the locked revision in `/nix/store`. The parent needs no manual bump: Renovate moves the input rev, `flake.lock` and the submodule pointer `modules/home/karabiner/config` (`update = none`) in one PR once a commit is pushed.
 - **Hooks.** hk runs oxfmt, oxlint and `bun test` on pre-commit (so a commit with a stale `build/karabiner.json` is rejected; the hook only checks, it never rebuilds) and Conventional Commits on commit-msg; install once per clone with `hk install --mise`.
 - **Unset variables equal 0.** `variable_if x false` never matches an unset variable; layer "off" checks use `variable_unless x true`.
